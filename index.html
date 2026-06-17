@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆雷氏机电有限公司 - 二手机电设备回收与销售</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            color: #1e293b;
+            line-height: 1.7;
+            background: #fafbfc;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== Floating Particles BG ===== */
+        .particles-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== Header ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            transition: background 0.4s;
+        }
+        .site-header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1.5px;
+        }
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            border-radius: 2px;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 1001;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #0f172a;
+            overflow: hidden;
+        }
+        .hero-bg-layer {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 40%, rgba(245,158,11,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 70%, rgba(59,130,246,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 100% 80% at 50% 100%, rgba(15,23,42,1) 0%, transparent 60%);
+            z-index: 0;
+        }
+        .hero-gear {
+            position: absolute;
+            font-size: 600px;
+            color: rgba(255,255,255,0.015);
+            user-select: none;
+            z-index: 0;
+        }
+        .hero-gear.g1 {
+            top: -120px;
+            right: -100px;
+            animation: spin 40s linear infinite;
+        }
+        .hero-gear.g2 {
+            bottom: -200px;
+            left: -150px;
+            font-size: 400px;
+            animation: spinReverse 50s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 120px 0 80px;
+        }
+        .hero-text {
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 6px 12px;
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            color: #fbbf24;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-text h1 {
+            font-size: 54px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text .sub {
+            font-size: 18px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 20px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .hero-text .desc {
+            font-size: 16px;
+            color: rgba(255,255,255,0.45);
+            max-width: 480px;
+            line-height: 1.9;
+            margin-top: 12px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 34px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(245,158,11,0.35);
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 34px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.8);
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.3s;
+        }
+        .btn-outline:hover {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            background: rgba(245,158,11,0.06);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+        .hero-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 32px 24px 28px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            transition: background 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.4s;
+            animation: fadeInUp 0.8s ease both;
+        }
+        .hero-card:nth-child(1) { animation-delay: 0.5s; }
+        .hero-card:nth-child(2) { animation-delay: 0.6s; }
+        .hero-card:nth-child(3) { animation-delay: 0.7s; }
+        .hero-card:nth-child(4) { animation-delay: 0.8s; }
+        .hero-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(245,158,11,0.2);
+        }
+        .hero-card .icon-wrap {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.04));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: transform 0.4s;
+        }
+        .hero-card:hover .icon-wrap {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .hero-card h3 {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .hero-card p {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+
+        /* ===== Section Common ===== */
+        section {
+            padding: 110px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-title .label {
+            display: inline-block;
+            padding: 4px 16px;
+            background: rgba(245,158,11,0.1);
+            color: #b45309;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .section-title h2 .hl {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+        .section-title p {
+            color: #64748b;
+            font-size: 16px;
+            margin-top: 12px;
+        }
+
+        .section-title.white h2 {
+            color: #fff;
+        }
+        .section-title.white .label {
+            background: rgba(245,158,11,0.15);
+            color: #fbbf24;
+        }
+        .section-title.white p {
+            color: rgba(255,255,255,0.5);
+        }
+        .section-title.white h2::after {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        /* ===== About ===== */
+        .about {
+            background: #ffffff;
+            position: relative;
+        }
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245,158,11,0.2), transparent);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-image {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 24px;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+        .about-image .gear-deco {
+            position: absolute;
+            font-size: 160px;
+            opacity: 0.08;
+            animation: spin 30s linear infinite;
+        }
+        .about-image .gear-deco.gd1 {
+            top: -30px;
+            right: -30px;
+        }
+        .about-image .gear-deco.gd2 {
+            bottom: -50px;
+            left: -30px;
+            font-size: 120px;
+            animation-name: spinReverse;
+            animation-duration: 40s;
+        }
+        .about-image .about-grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .about-image .badge {
+            position: absolute;
+            bottom: 28px;
+            left: 28px;
+            background: linear-gradient(135deg, rgba(245,158,11,0.95), rgba(217,119,6,0.95));
+            color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+            z-index: 2;
+        }
+        .about-image .center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        .about-text h3 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .about-text h3 span {
+            color: #f59e0b;
+        }
+        .about-text p {
+            color: #475569;
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.9;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 36px;
+        }
+        .about-stat {
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .about-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .about-stat .num {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-stat .label {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ===== Scope ===== */
+        .scope {
+            background: #f8fafc;
+            position: relative;
+        }
+        .scope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245,158,11,0.15), transparent);
+        }
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .scope-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px 28px 32px;
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .scope-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scope-card:hover {
+            box-shadow: 0 20px 48px rgba(0,0,0,0.07);
+            transform: translateY(-6px);
+            border-color: transparent;
+        }
+        .scope-card:hover::before {
+            transform: scaleX(1);
+        }
+        .scope-card .icon-wrap {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            transition: transform 0.4s;
+        }
+        .scope-card:hover .icon-wrap {
+            transform: scale(1.08) rotate(-5deg);
+        }
+        .scope-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .scope-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .scope-card .tag {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 5px 14px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== Process ===== */
+        .process {
+            background: #fff;
+            overflow: hidden;
+        }
+        .process-tracks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        .process-track {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 40px 36px 44px;
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .process-track:hover {
+            box-shadow: 0 12px 32px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+        .process-track .track-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .process-track .track-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .process-track.seller .track-icon {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+        .process-track.buyer .track-icon {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+        .process-track .track-label {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .process-track .track-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 2px;
+        }
+        .process-track.seller .track-title {
+            color: #b45309;
+        }
+        .process-track.buyer .track-title {
+            color: #1d4ed8;
+        }
+        .track-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .track-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 20px;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .track-step:hover {
+            transform: translateX(4px);
+            border-color: #f59e0b;
+        }
+        .track-step .ts-num {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+        .track-step .ts-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .track-step .ts-content p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ===== Advantages ===== */
+        .advantages {
+            background: #0f172a;
+            position: relative;
+            overflow: hidden;
+        }
+        .advantages::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245,158,11,0.05) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+        .advantages::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59,130,246,0.04) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .adv-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 40px 28px 36px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            transition: background 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.4s;
+        }
+        .adv-card:hover {
+            background: rgba(255,255,255,0.07);
+            transform: translateY(-6px);
+            border-color: rgba(245,158,11,0.15);
+        }
+        .adv-card .icon-wrap {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            transition: transform 0.4s, background 0.4s;
+        }
+        .adv-card:hover .icon-wrap {
+            transform: scale(1.1) rotate(-5deg);
+            background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.08));
+        }
+        .adv-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .adv-card p {
+            color: rgba(255,255,255,0.45);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ===== Inventory ===== */
+        .inventory {
+            background: #0f172a;
+            position: relative;
+            overflow: hidden;
+        }
+        .inventory::before {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245,158,11,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .inventory .section-title.white h2 {
+            color: #fff;
+        }
+        .inv-content {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .inv-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .inv-gallery .inv-img {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #1e293b;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .inv-gallery .inv-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+        .inv-gallery .inv-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .inv-gallery .inv-img:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 7;
+        }
+        .inv-text {
+            padding: 20px 0;
+        }
+        .inv-text .inv-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            background: rgba(245,158,11,0.15);
+            color: #fbbf24;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+        .inv-text h3 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .inv-text h3 span {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .inv-text .inv-desc {
+            font-size: 16px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.9;
+        }
+        .inv-text .inv-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .inv-text .inv-tags span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 100px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .inv-text .inv-tags span .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        @media (max-width: 1024px) {
+            .inv-content {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .inv-text h3 {
+                font-size: 28px;
+            }
+        }
+        @media (max-width: 768px) {
+            .inv-gallery {
+                grid-template-columns: 1fr;
+            }
+            .inv-gallery .inv-img:first-child {
+                aspect-ratio: 4 / 3;
+            }
+            .inv-text h3 {
+                font-size: 24px;
+            }
+        }
+
+        /* ===== Contact ===== */
+        .contact {
+            background: #fff;
+            position: relative;
+        }
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info {
+            padding-top: 8px;
+        }
+        .contact-info .badge {
+            display: inline-block;
+            padding: 4px 16px;
+            background: rgba(245,158,11,0.1);
+            color: #b45309;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+        .contact-info h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .contact-info > p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 36px;
+            line-height: 1.9;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .contact-item .ci-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .contact-item .ci-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .contact-item .ci-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .contact-item .ci-value.light {
+            font-weight: 400;
+            color: #475569;
+        }
+
+        .contact-form-wrap {
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+            border-radius: 24px;
+            padding: 44px 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+        }
+        .contact-form-wrap h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .contact-form-wrap .form-sub {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            color: #1e293b;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245,158,11,0.1);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(245,158,11,0.3);
+        }
+        .btn-submit:hover::before {
+            opacity: 1;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.4);
+            padding: 48px 0;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+            z-index: 1;
+        }
+        .site-footer .footer-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .site-footer .footer-tagline {
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .footer-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #f59e0b, transparent);
+            margin: 0 auto 16px;
+        }
+
+        /* ===== Floating Contact Button ===== */
+        .float-contact {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .float-contact a {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.3s;
+            position: relative;
+        }
+        .float-contact a:hover {
+            transform: scale(1.1);
+        }
+        .float-contact .fc-phone {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+        .float-contact .fc-wechat {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .float-contact .fc-tooltip {
+            position: absolute;
+            right: 66px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0f172a;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .float-contact a:hover .fc-tooltip {
+            opacity: 1;
+            transform: translateY(-50%) translateX(-4px);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+                padding: 100px 0 60px;
+            }
+            .hero-text .desc {
+                margin: 0 auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .scope-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-tracks {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+            .about-grid {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 32px;
+                padding: 0;
+                z-index: 999;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links a {
+                font-size: 20px;
+                color: rgba(255,255,255,0.7);
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .hero-text .sub {
+                font-size: 15px;
+                letter-spacing: 2px;
+            }
+            .hero-cards {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .hero-gear {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .about-stat {
+                padding: 16px 10px;
+            }
+            .about-stat .num {
+                font-size: 24px;
+            }
+            .scope-grid {
+                grid-template-columns: 1fr;
+            }
+            .adv-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-tracks {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .process-track {
+                padding: 28px 20px 32px;
+            }
+            .contact-wrap {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-form-wrap {
+                padding: 28px 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 64px 0;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .float-contact {
+                bottom: 20px;
+                right: 20px;
+            }
+            .float-contact a {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Floating Particles ===== -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <!-- ===== Header ===== -->
+    <header class="site-header" id="header">
+        <nav class="container nav-inner">
+            <a href="#hero" class="logo">
+                <div class="logo-icon">雷</div>
+                雷氏机电
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#scope">业务范围</a></li>
+                <li><a href="#process">服务流程</a></li>
+                <li><a href="#advantages">核心优势</a></li>
+                <li><a href="#inventory">库存实力</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-layer"></div>
+        <div class="hero-gear g1">⚙</div>
+        <div class="hero-gear g2">⚙</div>
+
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    重庆 · 二手机电设备专业服务商
+                </div>
+                <h1>
+                    专注<span class="highlight">二手机电设备</span><br>
+                    回收 · 检测 · 销售
+                </h1>
+                <p class="sub">CHONGQING LEISHI ELECTROMECHANICAL</p>
+                <p class="desc">
+                    深耕机电行业十余年，专业从事各类二手机电设备的回收评估、检测销售与渠道对接，
+                    为西南地区工厂与企业提供高性价比的工业设备解决方案。
+                </p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn-primary">📞 立即咨询</a>
+                    <a href="#scope" class="btn-outline">了解业务 →</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-cards">
+                    <div class="hero-card">
+                        <div class="icon-wrap">⚡</div>
+                        <h3>二手电机</h3>
+                        <p>高低压 · 防爆 · 伺服</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="icon-wrap">🔋</div>
+                        <h3>二手变压器</h3>
+                        <p>电力 · 干式 · 箱变</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="icon-wrap">⚙</div>
+                        <h3>二手减速机</h3>
+                        <p>摆线针轮 · 齿轮</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="icon-wrap">🏭</div>
+                        <h3>更多设备</h3>
+                        <p>空压机 · 发电机组 · 工业泵</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="label">About</span>
+                <h2>关于<span class="hl">雷氏机电</span></h2>
+                <p>以专业评估和诚信经营，服务西南地区机电市场</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-grid-lines"></div>
+                    <div class="gear-deco gd1">⚙</div>
+                    <div class="gear-deco gd2">⚙</div>
+                    <div class="center-icon">⚡</div>
+                    <span class="badge">🏢 成立于 2015 年</span>
+                </div>
+                <div class="about-text reveal reveal-delay-1">
+                    <h3>十年深耕，<span>值得信赖</span></h3>
+                    <p>
+                        重庆雷氏机电有限公司自成立以来，始终专注于二手机电设备的回收利用与流通销售。
+                        我们深知每一台设备背后都是企业的成本和效益，因此坚持专业评估、合理定价、
+                        诚信交易的经营理念。
+                    </p>
+                    <p>
+                        公司业务覆盖重庆主城及周边区县，并辐射四川、贵州等西南省市。经过多年积累，
+                        我们建立了完善的设备检测体系和稳定的上下游渠道，让闲置设备重新发挥价值，
+                        让买家以更优的成本获取可靠的工业装备。
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="num" data-count="10">0</div>
+                            <div class="label">行业经验（年）</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="num" data-count="500">0</div>
+                            <div class="label">合作企业（+）</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="num" data-count="98">0</div>
+                            <div class="label">客户满意度（%）</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Scope ===== -->
+    <section class="scope" id="scope">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="label">Services</span>
+                <h2>业务<span class="hl">范围</span></h2>
+                <p>回收 · 销售 · 置换，覆盖各类工业机电设备</p>
+            </div>
+            <div class="scope-grid">
+                <div class="scope-card reveal reveal-delay-1">
+                    <div class="icon-wrap">⚡</div>
+                    <h3>二手电机</h3>
+                    <p>高压电机、低压电机、防爆电机、直流电机、伺服电机等各类工业电机，品牌涵盖国内外主流厂商。</p>
+                    <span class="tag">回收 · 销售</span>
+                </div>
+                <div class="scope-card reveal reveal-delay-2">
+                    <div class="icon-wrap">🔋</div>
+                    <h3>二手变压器</h3>
+                    <p>电力变压器、干式变压器、油浸式变压器、箱式变电站等，容量范围从 50KVA 到 10000KVA。</p>
+                    <span class="tag">回收 · 销售</span>
+                </div>
+                <div class="scope-card reveal reveal-delay-3">
+                    <div class="icon-wrap">⚙</div>
+                    <h3>二手减速机</h3>
+                    <p>摆线针轮减速机、齿轮减速机、蜗轮蜗杆减速机、行星减速机等，多型号现货供应。</p>
+                    <span class="tag">回收 · 销售</span>
+                </div>
+                <div class="scope-card reveal reveal-delay-1">
+                    <div class="icon-wrap">💨</div>
+                    <h3>二手空压机</h3>
+                    <p>螺杆空压机、活塞空压机、离心空压机及配套后处理设备，提供整机和配件服务。</p>
+                    <span class="tag">回收 · 销售</span>
+                </div>
+                <div class="scope-card reveal reveal-delay-2">
+                    <div class="icon-wrap">🔌</div>
+                    <h3>二手发电机组</h3>
+                    <p>柴油发电机组、燃气发电机组，知名品牌如康明斯、玉柴、潍柴、上柴等，功率覆盖 30KW-2000KW。</p>
+                    <span class="tag">回收 · 销售</span>
+                </div>
+                <div class="scope-card reveal reveal-delay-3">
+                    <div class="icon-wrap">🏭</div>
+                    <h3>其他工业设备</h3>
+                    <p>工业泵、数控机床、配电柜、变频器、软启动器、电焊机等各类工厂闲置设备，欢迎来电报备。</p>
+                    <span class="tag">回收 · 销售 · 置换</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Process ===== -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="label">Process</span>
+                <h2>服务<span class="hl">流程</span></h2>
+                <p>回收与销售，两套流程精准匹配不同客户需求</p>
+            </div>
+            <div class="process-tracks">
+                <div class="process-track seller reveal">
+                    <div class="track-header">
+                        <div class="track-icon">📤</div>
+                        <div>
+                            <div class="track-label">For Sellers</div>
+                            <div class="track-title">出售设备</div>
+                        </div>
+                    </div>
+                    <div class="track-steps">
+                        <div class="track-step">
+                            <div class="ts-num">1</div>
+                            <div class="ts-content">
+                                <h4>来电登记</h4>
+                                <p>致电或留言告知设备信息（名称、型号、数量、所在地），我们快速给出初步估价参考。</p>
+                            </div>
+                        </div>
+                        <div class="track-step">
+                            <div class="ts-num">2</div>
+                            <div class="ts-content">
+                                <h4>现场评估</h4>
+                                <p>专业工程师上门勘察，实地检验设备状况，结合市场行情给出最终报价。</p>
+                            </div>
+                        </div>
+                        <div class="track-step">
+                            <div class="ts-num">3</div>
+                            <div class="ts-content">
+                                <h4>快速成交</h4>
+                                <p>价格谈妥后安排拆卸搬运，现金结算，省心省力，让闲置设备快速变现。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="process-track buyer reveal reveal-delay-1">
+                    <div class="track-header">
+                        <div class="track-icon">📥</div>
+                        <div>
+                            <div class="track-label">For Buyers</div>
+                            <div class="track-title">购买设备</div>
+                        </div>
+                    </div>
+                    <div class="track-steps">
+                        <div class="track-step">
+                            <div class="ts-num">1</div>
+                            <div class="ts-content">
+                                <h4>需求对接</h4>
+                                <p>告知所需设备的类型、型号、预算等要求，我们从库存中筛选匹配的货源。</p>
+                            </div>
+                        </div>
+                        <div class="track-step">
+                            <div class="ts-num">2</div>
+                            <div class="ts-content">
+                                <h4>品质检测</h4>
+                                <p>所有设备出货前均经全面性能检测，出具真实参数报告，确保设备状态可靠。</p>
+                            </div>
+                        </div>
+                        <div class="track-step">
+                            <div class="ts-num">3</div>
+                            <div class="ts-content">
+                                <h4>看机交易</h4>
+                                <p>支持实地看机、现场试机，满意后再交易，并提供售后保障服务。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Advantages ===== -->
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <div class="section-title white reveal">
+                <span class="label">Why Us</span>
+                <h2>为什么选择<span class="hl">我们</span></h2>
+                <p>专业、高效、靠谱，让每一笔交易都顺畅省心</p>
+            </div>
+            <div class="adv-grid">
+                <div class="adv-card reveal reveal-delay-1">
+                    <div class="icon-wrap">🎯</div>
+                    <h4>专业评估</h4>
+                    <p>十年行业经验，熟悉各类设备型号与市场行情，评估精准，报价合理。</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-2">
+                    <div class="icon-wrap">🤝</div>
+                    <h4>渠道广泛</h4>
+                    <p>深耕行业多年，建立了覆盖西南地区的供需网络，货源与客源渠道稳定畅通。</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-3">
+                    <div class="icon-wrap">✅</div>
+                    <h4>品质保障</h4>
+                    <p>每台设备均经专业检测，提供真实参数与运行测试，售后质保无忧。</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-4">
+                    <div class="icon-wrap">🚚</div>
+                    <h4>快速响应</h4>
+                    <p>接到需求后迅速响应，重庆主城当日可达，上门评估、拆卸、运输一站式服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Inventory ===== -->
+    <section class="inventory" id="inventory">
+        <div class="container">
+            <div class="section-title white reveal">
+                <span class="label" style="background:rgba(245,158,11,0.15);color:#fbbf24;">Warehouse</span>
+                <h2 style="color:#fff;">库存<span class="hl">实力</span></h2>
+                <p style="color:rgba(255,255,255,0.5);">看得见的现货储备，让每一笔交易都有底气</p>
+            </div>
+            <div class="inv-content">
+                <div class="inv-gallery reveal">
+                    <div class="inv-img">
+                        <img src="img-1.jpg" alt="雷氏机电仓库实拍 - 精品电机现货" loading="lazy">
+                    </div>
+                    <div class="inv-img">
+                        <img src="img-2.jpg" alt="雷氏机电仓库 - 各型号电机齐全" loading="lazy">
+                    </div>
+                    <div class="inv-img">
+                        <img src="img-3.jpg" alt="雷氏机电 - 大量现货库存" loading="lazy">
+                    </div>
+                </div>
+                <div class="inv-text reveal reveal-delay-1">
+                    <div class="inv-badge">📦 现货直供</div>
+                    <h3>库房 <span>2800㎡</span><br>大量精品电机现货</h3>
+                    <p class="inv-desc">
+                        各型号齐全，涵盖高低压电机、防爆电机、伺服电机、减速电机等全品类，
+                        满足不同行业的设备需求。所有现货均经过严格品质检测，状态真实可靠，
+                        支持现场看机、试机，即买即提。
+                    </p>
+                    <div class="inv-tags">
+                        <span><span class="dot"></span> 品类齐全</span>
+                        <span><span class="dot"></span> 现货充足</span>
+                        <span><span class="dot"></span> 支持看机</span>
+                        <span><span class="dot"></span> 即时提货</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="label">Contact</span>
+                <h2>联系我们</h2>
+                <p>有设备要处理？有设备需求？欢迎随时联系</p>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info reveal">
+                    <h3>联系方式</h3>
+                    <p>
+                        无论您是有闲置机电设备需要回收处理，还是正在寻找高性价比的二手设备，
+                        都欢迎来电咨询。我们承诺：最快响应、最优报价、最佳服务。
+                    </p>
+                    <div class="contact-item">
+                        <div class="ci-icon">📍</div>
+                        <div>
+                            <div class="ci-label">地址</div>
+                            <div class="ci-value">重庆西部环球锦标机电设备交易中心</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">📞</div>
+                        <div>
+                            <div class="ci-label">电话</div>
+                            <div class="ci-value">136-XXXX-XXXX</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">📱</div>
+                        <div>
+                            <div class="ci-label">微信</div>
+                            <div class="ci-value">LeiShiJD</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">🕐</div>
+                        <div>
+                            <div class="ci-label">营业时间</div>
+                            <div class="ci-value light">周一至周六 8:00 - 18:00（周日可预约）</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-1">
+                    <div class="contact-form-wrap">
+                        <h4>在线留言</h4>
+                        <p class="form-sub">填写以下信息，我们将尽快与您取得联系</p>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">您的姓名</label>
+                                    <input type="text" id="name" placeholder="请输入姓名" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">联系电话</label>
+                                    <input type="tel" id="phone" placeholder="请输入手机号" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">需求类型</label>
+                                <select id="type">
+                                    <option value="">请选择</option>
+                                    <option value="回收">我有设备要出售 / 回收</option>
+                                    <option value="购买">我想购买二手设备</option>
+                                    <option value="咨询">其他咨询</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="message">需求描述</label>
+                                <textarea id="message" placeholder="请描述设备名称、型号、数量等信息，我们将尽快与您联系"></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">提交留言</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-brand">重庆雷氏机电有限公司</div>
+            <div class="footer-divider"></div>
+            <p class="footer-tagline">专注二手机电设备回收 · 检测 · 销售 · 置换</p>
+            <p>© 2026 重庆雷氏机电有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- ===== Floating Contact ===== -->
+    <div class="float-contact">
+        <a href="tel:136-XXXX-XXXX" class="fc-phone">
+            📞
+            <span class="fc-tooltip">拨打电话</span>
+        </a>
+        <a href="#" class="fc-wechat">
+            💬
+            <span class="fc-tooltip">微信咨询</span>
+        </a>
+    </div>
+
+    <script>
+        // ===== Particles =====
+        (function() {
+            const container = document.getElementById('particlesBg');
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 3 + Math.random() * 5;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = 20 + Math.random() * 30 + 's';
+                p.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(p);
+            }
+        })();
+
+        // ===== Mobile Nav =====
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            toggle.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+        });
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+                toggle.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== Header scroll effect =====
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ===== Scroll Reveal (Intersection Observer) =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== Number Counter =====
+        const counterElements = document.querySelectorAll('.about-stat .num');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.counted) {
+                    entry.target.dataset.counted = 'true';
+                    const target = parseInt(entry.target.dataset.count);
+                    const duration = 1500;
+                    const start = performance.now();
+                    function update(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // easeOutExpo
+                        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                        const current = Math.floor(eased * target);
+                        entry.target.textContent = target >= 100 ? current + '%' : current + '+';
+                        if (progress < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                }
+            });
+        }, { threshold: 0.5 });
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        // ===== Form Handler =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.btn-submit');
+            const original = btn.textContent;
+            btn.textContent = '✓ 已提交';
+            btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.style.background = '';
+                this.reset();
+            }, 2500);
+        });
+    </script>
+</body>
+</html>
